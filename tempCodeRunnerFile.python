@@ -1,0 +1,20 @@
+
+class Person :
+
+     def __init__(self,name,gender):
+          self.name = name 
+          self.gender = gender
+     
+     def __str__(self):
+          return '{} -> {}'.format(self.name,self.gender)
+ 
+
+          
+p1 = Person('aashi','female')
+p2 = Person('dev','male')
+p3 = Person('pari' , 'female')          
+
+d = {'p1':p1 , 'p2':p2 , 'p3':p3}
+
+for i in d :
+ print(d[i])
