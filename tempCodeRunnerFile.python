@@ -1,4 +1,5 @@
 
+# in list
 class Person :
 
      def __init__(self,name,gender):
@@ -13,8 +14,11 @@ class Person :
 p1 = Person('aashi','female')
 p2 = Person('dev','male')
 p3 = Person('pari' , 'female')          
+s = {p1,p2,p3}
+L = [p1,p2,p3]
 
-d = {'p1':p1 , 'p2':p2 , 'p3':p3}
+for i in L :
+ print(i)
 
-for i in d :
- print(d[i])
+for i in s:
+     print(i) 

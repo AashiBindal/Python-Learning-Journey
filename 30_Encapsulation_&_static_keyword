@@ -325,9 +325,14 @@ p2 = Person('dev','male')
 p3 = Person('pari' , 'female')          
 
 L = [p1,p2,p3]
+# in sets 
+s = {p1,p2,p3}
 
 for i in L :
  print(i)
+
+for i in s:
+     print(i) 
 
 
 #--------------------------------------------------------------------------------------------
@@ -356,6 +361,81 @@ for i in d :
  print(d[i])
 
 
+#--------------------------------------------------------------------------------------------
+#--------------------------------------------------------------------------------------------
+
+# instance variable :- instant variable ka value har object ke liye alag hota hai
+                      # instant variable object ka hota hai 
+                      # variable ke name k aage self lga hoto instant variable hota h
+# static variable :- static variable ka value har object ke liye same hota hai
+                      # static variable class ka hota hai
+                      # variable ke name k aage class lga hoto static variable hota hai. 
+
+class Atm :
+     
+     __counter =1  # static variable 
+
+     def __init__(self):
+          self.pin = ''
+          self.__balance = 0
+          self.cid = Atm.__counter
+          Atm.__counter  = Atm.__counter + 1
+
+# utility method 
+@staticmethod
+def get_counter():
+     return Atm.__counter
+
+#------------------------------------------------------
+
+class Student:
+    college = "Acropolis"  # Static / Class Variable
+
+    def __init__(self, name):
+        self.name = name
+
+s1 = Student("Aashi")
+s2 = Student("Rahul")
+
+print(s1.name)
+print(s2.name)
+
+print(s1.college)
+print(s2.college)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -371,11 +451,11 @@ for i in d :
 
                                                                     
 
+                                                                                         
 
-
-
-
-
+                                                     
+ 
+ 
 
 
 
