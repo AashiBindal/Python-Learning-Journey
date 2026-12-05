@@ -1,42 +1,24 @@
-  # aggregation                                                            
-  # inheritance                                                
-                                                                  
-# aggregation -> has-a relationship                                          
-  # one class owns the other class       
-  # ex :  The restaurant has a menu.                                                   
-class Customer :                                                       
-    def __init__(self,name , gender , address):                                                
-        self.name = name                                                     
-        self.gender = gender                                            
-        self.address = address      
+class User :
+     def __init__(self):
+          self.name = 'aashi'
 
-    def print_address(self):
-         print(self.address.get_city() , self.address.pin , self.address.state )
+     def login(self):
+          print('user logged in')
 
-    def edit_profile(self,new_name , new_city , new_pin , new_state):
-         self.name = new_name
-         self.address.edit_address(new_city , new_pin , new_state)
+# child 
+class Student(User):
+   #  def __init__(self):
+    #      self.roll_no = 1004 
 
-                                    
-class Address :                                                
-       def __init__(self,city , pin,state):                  
-            self.__city = city                           
-            self.pin = pin                                                  
-            self.state = state          
+     def enroll(self):
+          print("enroll into the courses")           
 
-       def  get_city(self):
-            return self.__city  
+#class Teacher(User,Student):
+ #    pass 
 
-       def edit_address(self,new_city,new_pin , new_state):
-            self.__city = new_city
-            self.pin = new_pin
-            self.state = new_state                                                       
-                                                                            
-add1 = Address('indore', 452010 , 'madhya pradesh')                        
-cust = Customer('aashi','female',add1)                      
-                                                                                                                                            
-cust.print_address()
+u = User()      
+s = Student()    
+print(s.name)                  
 
-cust.edit_profile('Ashi','mumbaii', 462001 , 'maharashtra')                                            
-cust.print_address()                          
-                          
+s.login()       
+s.enroll()   
