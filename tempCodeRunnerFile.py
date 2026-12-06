@@ -1,24 +1,16 @@
-class User :
-     def __init__(self):
-          self.name = 'aashi'
+class phone :
+     def __init__(self,price,brand,camera):
+          print("inside phone constructor")
+          self.__price = price
+          self.brand = brand 
+          self.camera = camera 
 
-     def login(self):
-          print('user logged in')
+     def buy(self):
+          print("buying a phone")
 
-# child 
-class Student(User):
-   #  def __init__(self):
-    #      self.roll_no = 1004 
+class SmartPhone(phone):
+     def buy(self):
+          print("buying a smartphone") 
 
-     def enroll(self):
-          print("enroll into the courses")           
-
-#class Teacher(User,Student):
- #    pass 
-
-u = User()      
-s = Student()    
-print(s.name)                  
-
-s.login()       
-s.enroll()   
+s = SmartPhone(20000, 'apple' , 123)
+s.buy()       
