@@ -11,24 +11,24 @@ class Customer :
         self.name = name                                                     
         self.gender = gender                                            
         self.address = address      
-
+                                                                                                     
     def print_address(self):
          print(self.address.get_city() , self.address.pin , self.address.state )
-
+                                                                                                                  
     def edit_profile(self,new_name , new_city , new_pin , new_state):
          self.name = new_name
          self.address.edit_address(new_city , new_pin , new_state)
-
+                                                                                               
                                     
 class Address :                                                
-       def __init__(self,city , pin,state):                  
+       def __init__( self, city , pin,state):                  
             self.__city = city                           
             self.pin = pin                                                  
             self.state = state          
-
+                                                                                                     
        def  get_city(self):
             return self.__city  
-
+                                                                                                   
        def edit_address(self,new_city,new_pin , new_state):
             self.__city = new_city
             self.pin = new_pin
@@ -68,7 +68,7 @@ class Student(User):
           print("enroll into the courses")           
 
 #class Teacher(User,Student):
- #    pass 
+#    pass 
 
 u = User()      
 s = Student()    
@@ -222,26 +222,130 @@ obj.display1(200)
 
 #--------------------------------------------------------------------------------------------------------
 #--------------------------------------------------------------------------------------------------------
-
-
-#  METHOD OVERRIDING 
-
-class phone :
+                                                                                          
+                                                                
+#  METHOD OVERRIDING                                             
+                                                                      
+class phone :                                                         
      def __init__(self,price,brand,camera):
           print("inside phone constructor")
           self.__price = price
           self.brand = brand 
+          self.camera = camera                                  
+                                                                                                          
+     def buy(self):                                                   
+          print("buying a phone")                               
+                                                                 
+class SmartPhone(phone):                                   
+     def buy(self):                                      
+          print("buying a smartphone")                       
+                                                                 
+s = SmartPhone(20000, 'apple' , 123)                                 
+s.buy()                                                       
+                                                                            
+                                                                               
+#--------------------------------------------------------------------------------------------------------
+
+
+# SUPER KEYWORD 
+
+class Phone :
+     def __init__(self,price , brand , camera):
+          print("inside phone constructor")
+          self.price = price
+          self.brand = brand
           self.camera = camera 
 
      def buy(self):
-          print("buying a phone")
+          print ("buying a phone ")
 
-class SmartPhone(phone):
+class SmartPhone(Phone):
      def buy(self):
-          print("buying a smartphone") 
+          print("buying a smartphone")
+          super().buy()
 
-s = SmartPhone(20000, 'apple' , 123)
-s.buy()                        
+s = SmartPhone(20000,'apple',14)
+
+s.buy()
+
+
+#---------------------------------------------------------------------------------
+
+
+# super -> Constructor 
+class Phone :
+     def __init__(self,price , brand , camera):
+          print("inside phone constructor")
+          self.__price = price 
+          self.brand =   brand 
+          self.camera =  camera
+
+class SmartPhone (Phone):
+     def __init__(self,price , brand , camera , os , ram):
+          super().__init__(price , brand , camera )
+          self.os = os
+          self.ram = ram
+          print("inside smartphone constructor")
+
+s = SmartPhone(20000,'samsung ' , 12 , 'android ' , 2)
+
+print(s.os)
+print(s.brand )
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
