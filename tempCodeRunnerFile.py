@@ -1,36 +1,40 @@
-# abstraction 
 
-from abc import ABC , abstractmethod
-class BankApp(ABC) :
-    def database(self):
-        print("connected to database")
+# case 1 - if the file is not present 
+f = open('sample.txt' , 'w')
+f.write('good afternoon everyone ! ')
+f.close()
+#f.write('a')  -> since file is closed hence this will not work
 
-    @abstractmethod
-    def security(self):
-        pass   
+# write multiple strings 
+f = open('sample1.txt' , 'w')
+f.write('hello everyone !!')
+f.write('\n my name is aashi bindal ')
+f.close()
 
-    @abstractmethod
-    def display(self):
-            pass
+#----------------------------------------------------------------------------
 
+#case 2 - if the file is already present 
+f = open('sample1.txt','w')
+f.write('i am pursuing b.tech from acropolis ')
+f.write('\nhere is my linkdin profile -> www.linkedin.com/in/aashi-bindal-298a65329')
+f.close
+# old content will replace with new content 
 
-class MobileApp(BankApp):
+#----------------------------------------------------------------------------
 
-    def Mobile_login(self):
-        print("login into mobile ")
+# problem with w mode 
+# introducing append mode
+f = open('sample1.txt' ,'a' )
+f.write('\nhere is my insta id -> ashi__05_')
+f.close()
+# 'a' dont replace old code , it will continue with old code
 
-    def security(self):
-        print("mobile security")
+#------------------------------------------------------------------------------
 
-    def display(self):
-         print("display")    
+# write multiple linesss
 
+L = ['hello\n' , 'how are you\n' , 'i am fine\n'  ]
 
-mob = MobileApp()
-
-print(mob.security())
-
-# we can not create an object of abstract class 
-obj = BankApp()
-
-
+f = open('sample.text' , 'a' )
+f.write(L)
+f.close()
