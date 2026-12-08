@@ -150,13 +150,92 @@ with open('BigFile.txt' , 'r') as f:
 #------------------------------------------------------------------------------
 
 
+# seek and tell function 
+
+with open('sample.txt' , 'r') as f :
+    print(f.read(15))
+    print(f.tell())  # The tell() function returns the current position of the file pointer.
+
+with open('sample.txt' , 'r') as f :
+    print(f.read(15))
+    print(f.tell())
+    f.seek(0)        # The seek() function moves the file pointer to a specified position.
+    print(f.read(20))
+
+    
+#------------------------------------------------------------------------------
+
+# seek during write 
+
+with open("sample.txt" , 'a') as f :
+    f.write('hello')
+    f.seek(0)
+    f.write('x')
+
+#--------------------------------------------------------------------------------
+
+# Problem with working in text mode 
+
+   # Can't work with binary files like images. 
+   # Not good for other data types like `int`, `float`, `list`, and `tuples`. 
 
 
+# working with binary file 
+with open('images/photo.png' , 'rb') as f:  #rb : read binary
+    with open('photo.png','wb') as wf:
+        wf.write(f.read())
+
+# working with other data types 
+    # with open ('sample.txt', 'w' ) as f:
+    # f.write(5)  :->  we can not write any other data type in write function also read(only string is allowed)
+
+# --- This problem is solved using serialization and deserialization. 
+
+#------------------------------------------------------------------------------------------------------------------------
+
+# Serialization and deserialization 
+
+# Serialization means the process of converting Python data types to JSON format. 
+# Deserialization means the process of converting JSON to Python data types. 
+
+# Serialization using the JSON module 
+
+#list
+import json
+L = [1,2,3,4,5]
+with open('demo.json','w') as f :
+    json.dump(L,f)
+
+#dict
+import json
+d = {
+    'name' : 'aashi bindal',
+    'age' : 20,
+    'gender':'female'
+
+}
+with open('demo.json' , 'w') as f:
+    json.dump(d,f,indent=4)
+
+#  Deserialization 
+
+import json
+with open('demo.json' , 'r') as f:
+    d = json.load(f)
+    print(d)
+    print(type(d))
+
+# Deserialization and serialization with tuples 
+import json 
+t = (1,2,3,4,5)
+with open('demo.json','w') as f :
+    json.dump(t,f)
+# tuples  always store in list 
 
 
+#----------------------------------------------------
 
-
-
+# Serialization and deserialization of custom objects 
 
 
 

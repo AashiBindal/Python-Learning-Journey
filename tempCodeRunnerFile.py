@@ -1,8 +1,5 @@
-
-with open('BigFile.txt' , 'r') as f:
-
-    chunk_size = 200
-
-    while len(f.read(chunk_size)) >0:
-        print(f.read(chunk_size))
-        f.read(chunk_size)
+import json 
+t = (1,2,3,4,5)
+with open('demo.json','w') as f :
+    json.dump(t,f)
+# tuples  always store in list 
