@@ -1,4 +1,8 @@
 # Polymorphism 
+
+# Polymorphism means one name, many forms. It allows the same function, method, 
+# or operator to behave differently depending on the object or arguments.
+
     # Method overriding,
     # method overloading, 
     # operator overloading 
