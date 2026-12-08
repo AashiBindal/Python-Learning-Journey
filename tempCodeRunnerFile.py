@@ -1,18 +1,11 @@
-#---------------------------------------------------------------------------
+class Shape :
+    def area(self,a,b=0):
+        if b==0:
+            return 3.14*a*a
+        else:
+            return a*b
 
-class A:
-     def m1(self):
-          return 20
+obj = Shape()
+print(obj.area(1))
+print(obj.area(3,2))       
 
-class b(A):
-     def m1(self):
-          val = super().m1()+30
-          return val
-
-class c(b):
-     def m1(self):
-          val = self.m1()+20
-          return val
-
-obj = c()
-print(obj.m1())               
