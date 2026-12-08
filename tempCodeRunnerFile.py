@@ -1,19 +1,18 @@
-class Phone :
-     def __init__(self,price , brand , camera):
-          print("inside phone constructor")
-          self.__price = price 
-          self.brand =   brand 
-          self.camera =  camera
+#---------------------------------------------------------------------------
 
-class SmartPhone (Phone):
-     def __init__(self,price , brand , camera , os , ram):
-          super().__init__(price , brand , camera )
-          self.os = os
-          self.ram = ram
-          print("inside smartphone constructor")
+class A:
+     def m1(self):
+          return 20
 
-s = SmartPhone(20000,'samsung ' , 12 , 'android ' , 2)
+class b(A):
+     def m1(self):
+          val = super().m1()+30
+          return val
 
-print(s.os)
-print(s.brand )
+class c(b):
+     def m1(self):
+          val = self.m1()+20
+          return val
 
+obj = c()
+print(obj.m1())               

@@ -272,7 +272,7 @@ s.buy()
 #---------------------------------------------------------------------------------
 
 
-# super -> Constructor 
+# super -> Constructor (jab dono constructor call krna ho )
 class Phone :
      def __init__(self,price , brand , camera):
           print("inside phone constructor")
@@ -292,47 +292,298 @@ s = SmartPhone(20000,'samsung ' , 12 , 'android ' , 2)
 print(s.os)
 print(s.brand )
 
+#---------------------------------------------------------------------------------
 
 
+# use super outside the class 
+
+class Phone :
+     def __init__(self,price , brand , camera):
+          print("inside phone constructor")
+          self.price = price
+          self.brand = brand
+          self.camera = camera 
+
+     def buy(self):
+          print ("buying a phone ")
+
+class SmartPhone(Phone):
+     def buy(self):
+          print("buying a smartphone")
+          
+
+s = SmartPhone(20000,'apple',14)
+
+ # super().buy()
+# it will not work (child class ke ander hi super koo use krna haii )
 
 
+#---------------------------------------------------------------------------------
+
+# can super access parent class data ?
 
 
+class Phone :
+     def __init__(self,price , brand , camera):
+          print("inside phone constructor")
+          self.price = price
+          self.brand = brand
+          self.camera = camera 
 
+     def buy(self):
+          print ("buying a phone ")
+
+class SmartPhone(Phone):
+     def buy(self):
+          print("buying a smartphone")
+          print(super().brand)
+          
+
+s = SmartPhone(20000,'apple',14)
+
+
+#------------------------------------------------------------------------------------------------------
+
+# inheritence summary 
+
+# A class can inherit from another class.
+# Inheritance improves code reuse. 
+# Constructor, attributes, and methods get inherited by the child class. 
+# The parent has no access to the child class. 
+# Private properties of a parent are not accessible directly in a child class. 
+# A child class can override the attributes or methods. This is called method overriding. 
+# `super()` is an inbuilt function which is used to invoke the parent class methods and constructor. 
  
 
+#-------------------------------------------------------------------------------------------------------
+
+# questions
+
+class Parent:
+
+    def __init__(self,num):
+      self.__num=num
+
+    def get_num(self):
+      return self.__num
+
+class Child(Parent):
+  
+    def __init__(self,num,val):
+      super().__init__(num)
+      self.__val=val
+
+    def get_val(self):
+      return self.__val
+      
+son=Child(100,200)
+print(son.get_num())
+print(son.get_val())
+
+#------------------------------------------------------------------------------------
+
+class Parent:
+    def __init__(self):
+        self.num=100
+
+class Child(Parent):
+
+    def __init__(self):
+        super().__init__()
+        self.var=200
+        
+    def show(self):
+        print(self.num)
+        print(self.var)
+
+son=Child()
+son.show()
 
 
+#-----------------------------------------------------------------------------------
 
 
+class Parent:
+    def __init__(self):
+        self.__num=100
+
+    def show(self):
+        print("Parent:",self.__num)
+
+class Child(Parent):
+    def __init__(self):
+        super().__init__()
+        self.__var=10
+
+    def show(self):
+        print("Child:",self.__var)
+
+obj=Child()
+obj.show()
 
 
+#---------------------------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------------
+
+#Types of Inheritance
+
+     #Single Inheritance
+     #Multilevel Inheritance
+     #Hierarchical Inheritance
+     #Multiple Inheritance(Diamond Problem)
+     #Hybrid Inheritance
 
 
+# single inheritance 
 
+class Phone:
+    def __init__(self, price, brand, camera):
+        print ("Inside phone constructor")
+        self.__price = price
+        self.brand = brand
+        self.camera = camera
 
+    def buy(self):
+        print ("Buying a phone")
 
+class SmartPhone(Phone):
+    pass
 
+SmartPhone(1000,"Apple","13px").buy()
 
+#--------------------------------------------------
 
+# Multilevel inheritance 
 
+class Product :
+     def review(self):
+          print("product customer review")
+class Phone(Product):
+     def __init__(self,price,brand,camera):
+          print("inside phone constructor")
+          self.__price = price
+          self.brand = brand 
+          self.camera = camera
+     def buy (self):
+          print("buying a phone")
+class SmartPhone(Phone):
+     pass 
 
+s = SmartPhone(200000,'apple' , 14 )
+s.buy()
+s.review()
 
+#---------------------------------------------------
 
+# Hierarchical Inheritance
 
+class Phone:
+    def __init__(self, price, brand, camera):
+        print ("Inside phone constructor")
+        self.__price = price
+        self.brand = brand
+        self.camera = camera
 
+    def buy(self):
+        print ("Buying a phone")
 
+class SmartPhone(Phone):
+    pass
 
+class FeaturePhone(Phone):
+    pass
 
+SmartPhone(1000,"Apple","13px").buy()
+FeaturePhone(10,"Lava","1px").buy()
 
+#--------------------------------------------------
 
+# Multiple
+class Phone:
+    def __init__(self, price, brand, camera):
+        print ("Inside phone constructor")
+        self.__price = price
+        self.brand = brand
+        self.camera = camera
 
+    def buy(self):
+        print ("Buying a phone")
 
+class Product:
+    def review(self):
+        print ("Customer review")
 
+class SmartPhone(Phone, Product):
+    pass
 
+s=SmartPhone(20000, "Apple", 12)
 
+s.buy()
+s.review()
 
+#--------------------------------------------------
 
+class Phone:
+    def __init__(self, price, brand, camera):
+        print ("Inside phone constructor")
+        self.__price = price
+        self.brand = brand
+        self.camera = camera
+
+    def buy(self):
+        print ("Buying a phone")
+
+class Product:
+
+    def buy(self):
+             print ("product buy method")   
+
+class SmartPhone( Product, Phone): #method resolution order(jiska name phle hai vo call ho jyga)
+    pass
+
+s=SmartPhone(20000, "Apple", 12)
+
+s.buy()
+
+#--------------------------------------------------------------------------------------------------------
+
+class A :
+     def m1(self):
+          return 20
+class B :
+     def m1(self):
+          return 30
+     def m2(self):
+          return 40
+
+class c(B):
+     def m2(self):
+          return 20
+obj1 = A()
+obj2 = B()
+obj3 = c()
+print(obj1.m1() + obj3.m1 () + obj3.m2())               
+
+#---------------------------------------------------------------------------
+
+class A:
+     def m1(self):
+          return 20
+
+class b(A):
+     def m1(self):
+          val = super().m1()+30
+          return val
+
+class c(b):
+     def m1(self):
+          val = self.m1()+20 # working like a infinite loop
+          return val
+
+obj = c()
+print(obj.m1())        # recurssion (error show hojyga)        
+
+#------------------------------------------------------------
 
 
 
