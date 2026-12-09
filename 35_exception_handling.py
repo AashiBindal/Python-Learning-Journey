@@ -66,6 +66,32 @@ l = [1,2,3,]
 l.upper()  # AttributeError: 'list' object has no attribute 'upper'
 
 #---------------------------------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------------------
+
+
+# Exceptions 
+  
+  # If things go wrong during the execution of the program (runtime), it generally happens when something unforeseen has happened. 
+     # Exceptions are raised by the Python runtime. 
+     # What you have to tackle is on the fly. 
+
+# Examples:
+    # memory overflow, 
+    # divide by zero, 
+    # logical error, 
+    # database error. 
+
+
+# why is it important to handle exceptions 
+
+# how to handle exceptions 
+
+# -> try catch block 
+
+
+
+
+
 
 
 
