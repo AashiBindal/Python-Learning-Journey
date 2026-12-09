@@ -235,7 +235,181 @@ with open('demo.json','w') as f :
 
 #----------------------------------------------------
 
+# Serialization and deserialization of a nested dictionary 
+d = {
+    'student' : ' aashi ',
+    'marks ' : [90,99,89,98,88]
+
+}
+with open('demo.json' , 'w') as f:
+    json.dump(d,f)
+
+#----------------------------------------------------
+
 # Serialization and deserialization of custom objects 
+
+
+# Serialization
+class Person :
+    def __init__(self,fname,lname,age,gender):
+        self.fname = fname 
+        self.lname = lname 
+        self.age   = age
+        self.gender= gender
+
+        # format to printed in 
+        # -> AASHI BINDAL  age -> 20  GENDER -> female 
+
+person = Person('AASHI',"BINDAL",20,"FEMALE")
+
+# as a string 
+import json
+
+def show_object(person):
+    if isinstance(person,Person):
+        return "{} {}  age -> {}   gender -> {} ".format(person.fname,person.lname,person.age,person.gender)
+    
+
+
+with open('demo.json' , 'w') as f :
+    json.dump(person,f,default = show_object)
+
+
+# deserialization 
+import json
+with open('demo.json' , 'r') as f :
+    print(json.load(f) )
+
+
+#---------------------------------------------------------------------------------------------------------------------------
+
+
+# PICKLING 
+
+# Pickling is the process whereby a Python object hierarchy
+#  is converted into a byte stream, 
+# and unpickling is the inverse operation whereby a
+#  byte stream ( from a binary file or bytes-like object ) 
+# is converted back into an object hierarchy. 
+
+
+class Person :
+
+    def __init__(self,name,age):
+        self.name = name 
+        self.age  = age 
+
+    def display_info(self):
+        print('hi my name is ',self.name , 'and i am ',self.age,' years old')     
+
+
+p = Person('aashi' , 21)
+
+
+# pickel dump
+import pickle
+with open('person.pk1' , 'wb') as f :
+    pickle.dump(p,f)
+
+
+# pickle load 
+
+import pickle 
+with open('person.pkl' , 'rb') as f :
+    p = pickle.load(f)
+
+p.display_info()    
+
+
+
+# JSON versus pickle 
+  # Pickle lets the user store data in binary format. JSON lets the user store data in a human-readable text format. 
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
