@@ -75,6 +75,7 @@ l.upper()  # AttributeError: 'list' object has no attribute 'upper'
      # Exceptions are raised by the Python runtime. 
      # What you have to tackle is on the fly. 
 
+
 # Examples:
     # memory overflow, 
     # divide by zero, 
